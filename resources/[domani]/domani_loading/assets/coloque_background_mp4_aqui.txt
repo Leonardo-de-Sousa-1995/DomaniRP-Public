@@ -1,0 +1,1 @@
+Coloque aqui o arquivo background.mp4 quando tiver um vídeo próprio para usar no fundo do loading.

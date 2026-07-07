@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="40%" stop-color="#0d1f1a"/>
+      <stop offset="100%" stop-color="#051008"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a2a1f"/>
+      <stop offset="100%" stop-color="#0f1812"/>
+    </linearGradient>
+    <radialGradient id="cityGlow" cx="55%" cy="45%" r="35%">
+      <stop offset="0%" stop-color="#56B8FF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#56B8FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(29,255,142,0.04)" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <!-- Base -->
+  <rect width="800" height="600" fill="url(#ocean)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#cityGlow)"/>
+  <!-- Landmass stylized (Los Santos silhouette inspired) -->
+  <path fill="url(#land)" opacity="0.9" d="
+    M 120 520 L 180 480 L 220 420 L 280 380 L 350 340 L 420 320 L 500 300 L 580 290 L 650 310 L 720 350 L 780 400 L 800 450 L 800 600 L 0 600 L 0 520 Z"/>
+  <path fill="#142018" opacity="0.7" d="
+    M 200 480 L 260 440 L 320 400 L 400 370 L 480 355 L 560 360 L 640 390 L 700 430 L 750 480 L 780 520 L 800 540 L 800 600 L 180 600 L 160 560 Z"/>
+  <!-- Roads -->
+  <path fill="none" stroke="rgba(29,255,142,0.12)" stroke-width="2" d="M 250 520 Q 400 400 550 350 T 750 320"/>
+  <path fill="none" stroke="rgba(29,255,142,0.08)" stroke-width="1.5" d="M 180 450 L 620 380"/>
+  <path fill="none" stroke="rgba(29,255,142,0.08)" stroke-width="1.5" d="M 350 520 L 420 360 L 580 340"/>
+  <!-- City dots -->
+  <circle cx="480" cy="360" r="3" fill="#56B8FF" opacity="0.5"/>
+  <circle cx="520" cy="340" r="2" fill="#56B8FF" opacity="0.35"/>
+  <circle cx="440" cy="380" r="2" fill="#56B8FF" opacity="0.3"/>
+  <circle cx="560" cy="370" r="2.5" fill="#56B8FF" opacity="0.4"/>
+  <circle cx="600" cy="400" r="2" fill="#56B8FF" opacity="0.25"/>
+  <!-- Compass -->
+  <g transform="translate(720, 80)" opacity="0.35">
+    <circle cx="0" cy="0" r="28" fill="none" stroke="rgba(29,255,142,0.3)" stroke-width="1"/>
+    <text x="0" y="-8" text-anchor="middle" fill="#56B8FF" font-size="10" font-family="sans-serif">N</text>
+    <line x1="0" y1="-20" x2="0" y2="20" stroke="rgba(29,255,142,0.2)" stroke-width="1"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="rgba(29,255,142,0.2)" stroke-width="1"/>
+  </g>
+</svg>

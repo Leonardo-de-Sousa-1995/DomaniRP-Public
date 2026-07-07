@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domani Staff Panel</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="app" class="hidden">
+        <div id="panel" class="panel hidden">
+            <aside class="sidebar">
+                <div class="brand-block">
+                    <div class="brand">DOMANI</div>
+                    <div class="brand-sub">Staff Panel</div>
+                </div>
+                <div class="staff-card">
+                    <div id="staffAvatar" class="avatar">
+                        <img id="staffAvatarImg" class="avatar-img hidden" alt="" />
+                        <span id="staffAvatarFallback" class="avatar-fallback">D</span>
+                    </div>
+                    <div>
+                        <div id="staffName" class="staff-name">—</div>
+                        <div id="staffRole" class="staff-role">—</div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="nav active" data-tab="dashboard">Dashboard</button>
+                    <button class="nav" data-tab="calls">Chamados</button>
+                    <button class="nav" data-tab="groups">Grupos</button>
+                    <button id="retentionNav" class="nav nav-locked" data-tab="retention">Retenção</button>
+                    <button id="itemsNav" class="nav nav-locked" data-tab="items">Items</button>
+                    <button id="vehiclesNav" class="nav nav-locked" data-tab="vehicles">Carros</button>
+                    <button id="economyNav" class="nav nav-locked" data-tab="economy">Radar Econômico</button>
+                    <button id="managementNav" class="nav nav-locked" data-tab="management">Gestão Staff</button>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <header class="topbar">
+                    <div>
+                        <h1 id="pageTitle">Dashboard</h1>
+                        <p id="pageSubtitle">Visão geral da cidade em tempo real.</p>
+                    </div>
+                    <div class="topbar-actions">
+                        <button id="refreshPanelBtn" class="ghost-btn">Atualizar</button>
+                        <button id="closePanel" class="close">×</button>
+                    </div>
+                </header>
+
+                <section id="dashboardTab" class="tab-content dashboard-tab">
+                    <div class="dash-stats-row">
+                        <div class="dash-stat-card">
+                            <div class="dash-stat-icon"><span>PL</span></div>
+                            <div>
+                                <span class="dash-stat-label">Players Online</span>
+                                <strong id="dashOnlinePlayers">0</strong>
+                                <small id="dashTotalPlayers">de 0 registrados</small>
+                            </div>
+                        </div>
+                        <div class="dash-stat-card">
+                            <div class="dash-stat-icon"><span>JB</span></div>
+                            <div>
+                                <span class="dash-stat-label">Jobs Ativos</span>
+                                <strong id="dashActiveJobs">0</strong>
+                                <small id="dashTotalJobs">de 0 jobs</small>
+                            </div>
+                        </div>
+                        <div class="dash-stat-card">
+                            <div class="dash-stat-icon"><span>GN</span></div>
+                            <div>
+                                <span class="dash-stat-label">Gangs Ativas</span>
+                                <strong id="dashActiveGangs">0</strong>
+                                <small id="dashTotalGangs">de 0 gangs</small>
+                            </div>
+                        </div>
+                        <div class="dash-stat-card">
+                            <div class="dash-stat-icon"><span>CH</span></div>
+                            <div>
+                                <span class="dash-stat-label">Chamados / Staff</span>
+                                <strong id="dashOpenCalls">0</strong>
+                                <small id="dashOnlineStaff">0 staff online</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-grid-main">
+                        <div class="dash-panel dash-economy-panel">
+                            <div class="dash-panel-head">
+                                <h3>Economia da Cidade</h3>
+                                <span id="dashTotalMoney" class="dash-money-total">$0</span>
+                            </div>
+                            <div class="dash-economy-body">
+                                <div id="dashEconomyDonut" class="dash-donut" style="--cash-p: 50"></div>
+                                <div class="dash-legend">
+                                    <div class="dash-legend-item"><span class="dot blue"></span> Carteira <strong id="dashTotalCash">$0</strong> <em id="dashCashPercent">0%</em></div>
+                                    <div class="dash-legend-item"><span class="dot cyan"></span> Banco <strong id="dashTotalBank">$0</strong> <em id="dashBankPercent">0%</em></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dash-panel dash-chart-panel">
+                            <div class="dash-panel-head">
+                                <h3>Pico de Players</h3>
+                                <span class="dash-meta">Últimas 24h · Pico hoje: <strong id="dashPeakToday">0</strong> · Recorde: <strong id="dashPeakAllTime">0</strong></span>
+                            </div>
+                            <div class="dash-chart-wrap">
+                                <svg id="dashPeakChart" viewBox="0 0 800 220" preserveAspectRatio="none"></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dash-grid-secondary">
+                        <div class="dash-panel">
+                            <div class="dash-panel-head">
+                                <h3>Jobs Online</h3>
+                                <span class="dash-meta" id="dashJobsMeta">0 ativos</span>
+                            </div>
+                            <div id="dashJobsList" class="dash-org-list"></div>
+                        </div>
+
+                        <div class="dash-panel">
+                            <div class="dash-panel-head">
+                                <h3>Gangs Online</h3>
+                                <span class="dash-meta" id="dashGangsMeta">0 ativas</span>
+                            </div>
+                            <div id="dashGangsList" class="dash-org-list"></div>
+                        </div>
+
+                        <div class="dash-panel dash-ranking-panel">
+                            <div class="dash-panel-head">
+                                <h3>Ranking Organizações</h3>
+                                <div class="dash-mini-tabs">
+                                    <button id="dashRankJobsBtn" class="mini-tab active">Jobs</button>
+                                    <button id="dashRankGangsBtn" class="mini-tab">Gangs</button>
+                                </div>
+                            </div>
+                            <p class="dash-rank-sub">Média diária de players online (últimos 7 dias)</p>
+                            <div id="dashOrgRanking" class="dash-ranking-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="callsTab" class="tab-content hidden">
+                    <div class="page-body">
+                    <section class="cards page-stats">
+                        <div class="card"><span>Abertos</span><strong id="openCalls">0</strong></div>
+                        <div class="card"><span>Em atendimento</span><strong id="acceptedCalls">0</strong></div>
+                        <div class="card"><span>Staff online</span><strong id="onlineStaff">0</strong></div>
+                    </section>
+
+                    <section class="table-box">
+                        <div class="table-head">
+                            <input id="searchCall" placeholder="Pesquisar por ID, nome ou mensagem..." />
+                            <button id="refreshBtn">Atualizar</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Mensagem</th>
+                                    <th>Status</th>
+                                    <th>Staff</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="callsBody"></tbody>
+                        </table>
+                    </section>
+                    </div>
+                </section>
+
+                <section id="groupsTab" class="tab-content hidden">
+                    <div class="page-body">
+                    <section class="group-layout">
+                        <aside class="group-list-box">
+                            <div class="table-head compact">
+                                <input id="searchGroup" placeholder="Pesquisar grupo..." />
+                            </div>
+                            <div id="groupsList" class="groups-list"></div>
+                        </aside>
+
+                        <section class="group-members-box">
+                            <div class="group-title-row">
+                                <div>
+                                    <h2 id="selectedGroupTitle">Selecione um grupo</h2>
+                                    <p id="selectedGroupSubtitle">Membros online do grupo selecionado.</p>
+                                </div>
+                                <button id="refreshGroupsBtn">Atualizar</button>
+                            </div>
+                            <div class="table-head compact">
+                                <input id="searchMember" placeholder="Pesquisar por CitizenID, nome ou cargo..." />
+                            </div>
+                            <table class="groups-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-country">País</th>
+                                        <th class="col-id">ID</th>
+                                        <th class="col-name">Nome</th>
+                                        <th class="col-hours">Horas</th>
+                                        <th class="col-actions">Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersBody"></tbody>
+                            </table>
+                        </section>
+                    </section>
+                    </div>
+                </section>
+
+                <section id="retentionTab" class="tab-content hidden">
+                    <div class="page-body">
+                    <section class="cards page-stats retention-cards">
+                        <div class="card"><span>Online / Total</span><strong id="retOnlineTotal">0 / 0</strong><small id="retOnlinePercent">0%</small></div>
+                        <div class="card"><span>Retenção 10h+</span><strong id="retRetentionPercent">0%</strong><small id="retRetainedCount">0 players</small></div>
+                        <div class="card"><span>Novatos &lt;10h</span><strong id="retUnder10h">0</strong><small id="retHiredInfo">0 contratados</small></div>
+                    </section>
+
+                    <section class="table-box">
+                        <div class="table-head">
+                            <input id="searchRetention" placeholder="Pesquisar por ID, nome, Discord, emprego ou risco..." />
+                            <button id="refreshRetentionBtn">Atualizar</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Horas</th>
+                                    <th>Duração último login</th>
+                                    <th>Contratado</th>
+                                    <th>Emprego/Cargo</th>
+                                    <th>Discord</th>
+                                    <th>Risco</th>
+                                    <th>Últimos 3 logins</th>
+                                </tr>
+                            </thead>
+                            <tbody id="retentionBody"></tbody>
+                        </table>
+                    </section>
+                    </div>
+                </section>
+
+                <section id="economyTab" class="tab-content hidden">
+                    <div class="page-body">
+                    <section class="cards page-stats retention-cards">
+                        <div class="card"><span>Patrimônio total da cidade</span><strong id="ecoTotalMoney">$0</strong><small id="ecoPlayersCount">0 players monitorados</small></div>
+                        <div class="card"><span>Média total da cidade</span><strong id="ecoAverageMoneyBig">$0</strong><small id="ecoOrganizationsCount">0 organizações monitoradas</small></div>
+                        <div class="card"><span>Dinheiro sujo total</span><strong id="ecoDirtyTotal">$0</strong><small id="ecoRichestInfo">Maior patrimônio: -</small></div>
+                    </section>
+
+                    <section class="table-box">
+                        <div class="economy-switch">
+                            <button id="economyPlayersBtn" class="mini-tab active">Ranking de Players</button>
+                            <button id="economyOrgsBtn" class="mini-tab">Ranking de Organizações</button>
+                        </div>
+
+                        <div class="table-head">
+                            <input id="searchEconomy" placeholder="Pesquisar por ID, nome, organização, valores ou último login..." />
+                            <button id="refreshEconomyBtn">Atualizar</button>
+                        </div>
+
+                        <table id="economyPlayersTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Emprego/Org</th>
+                                    <th>Carteira</th>
+                                    <th>Banco</th>
+                                    <th>Sujo</th>
+                                    <th>Total</th>
+                                    <th>Último login</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="economyBody"></tbody>
+                        </table>
+
+                        <table id="economyOrgsTable" class="hidden">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Organização</th>
+                                    <th>Membros</th>
+                                    <th>Carteira</th>
+                                    <th>Banco</th>
+                                    <th>Sujo</th>
+                                    <th>Patrimônio</th>
+                                    <th>Média por membro</th>
+                                    <th>Maior player</th>
+                                </tr>
+                            </thead>
+                            <tbody id="economyOrgsBody"></tbody>
+                        </table>
+                    </section>
+                    </div>
+                </section>
+
+
+                <section id="itemsTab" class="tab-content hidden">
+                    <div class="page-body">
+                    <section class="items-layout">
+                        <aside class="items-category-box">
+                            <div class="table-head compact">
+                                <input id="searchItemCategory" placeholder="Pesquisar categoria..." />
+                            </div>
+                            <div id="itemsCategoryList" class="groups-list"></div>
+                        </aside>
+
+                        <section class="items-box">
+                            <div class="group-title-row">
+                                <div>
+                                    <h2 id="selectedItemCategoryTitle">Items</h2>
+                                    <p id="selectedItemCategorySubtitle">Selecione um item, informe o ID do jogador e a quantidade.</p>
+                                </div>
+                                <div class="items-actions-row">
+                                    <button id="openInventoryModalBtn" class="secondary">Gerenciar inventário</button>
+                                    <button id="refreshItemsBtn">Atualizar</button>
+                                </div>
+                            </div>
+                            <div class="table-head compact">
+                                <input id="searchItem" placeholder="Pesquisar por nome ou código do item..." />
+                            </div>
+                            <div id="itemsGrid" class="items-grid"></div>
+                        </section>
+                    </section>
+                    </div>
+                </section>
+
+
+                <section id="vehiclesTab" class="tab-content hidden">
+                    <div class="page-body">
+                    <section class="items-layout">
+                        <aside class="items-category-box">
+                            <div class="table-head compact">
+                                <input id="searchVehicleCategory" placeholder="Pesquisar categoria..." />
+                            </div>
+                            <div id="vehiclesCategoryList" class="groups-list"></div>
+                        </aside>
+
+                        <section class="items-box">
+                            <div class="group-title-row">
+                                <div>
+                                    <h2 id="selectedVehicleCategoryTitle">Carros</h2>
+                                    <p id="selectedVehicleCategorySubtitle">Selecione uma categoria e clique no veículo para spawnar.</p>
+                                </div>
+                                <div class="items-actions-row">
+                                    <button id="refreshVehiclesBtn">Atualizar</button>
+                                </div>
+                            </div>
+                            <div class="table-head compact">
+                                <input id="searchVehicle" placeholder="Pesquisar por nome ou spawn name..." />
+                            </div>
+                            <div id="vehiclesGrid" class="items-grid vehicles-grid"></div>
+                        </section>
+                    </section>
+                    </div>
+                </section>
+
+                <section id="managementTab" class="tab-content hidden">
+                    <div class="page-body">
+                    <section class="cards page-stats retention-cards">
+                        <div class="card"><span>Staff total</span><strong id="mgmtTotalStaff">0</strong><small id="mgmtOnlineStaff">0 online</small></div>
+                        <div class="card"><span>Modo staff ativo</span><strong id="mgmtActiveStaff">0</strong><small>staffs em serviço</small></div>
+                        <div class="card"><span>Chamados finalizados</span><strong id="mgmtTotalCalls">0</strong><small id="mgmtAvgScores">Nota média: -</small></div>
+                        <div class="card"><span>Ações registradas</span><strong id="mgmtPunishments">0</strong><small>ADVs + BANs aplicados</small></div>
+                    </section>
+
+                    <section class="table-box">
+                        <div class="table-head">
+                            <input id="searchManagement" placeholder="Pesquisar por ID, nome, cargo, status ou último login..." />
+                            <button id="refreshManagementBtn">Atualizar</button>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Cargo Staff</th>
+                                    <th>Status</th>
+                                    <th>Horas</th>
+                                    <th>Chamados</th>
+                                    <th>Nota</th>
+                                    <th>ADVs</th>
+                                    <th>BANs</th>
+                                    <th>Último login</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managementBody"></tbody>
+                        </table>
+                    </section>
+                    </div>
+                </section>
+
+
+            </main>
+        </div>
+
+        <div id="requestModal" class="modal hidden">
+            <div class="modal-card">
+                <h2>Solicitar Staff</h2>
+                <p>Descreva rapidamente o que aconteceu.</p>
+                <textarea id="requestMessage" placeholder="Ex: Estou bugado, preciso de ajuda..."></textarea>
+                <div class="actions">
+                    <button id="cancelRequest" class="secondary">Cancelar</button>
+                    <button id="sendRequest" class="primary">Enviar chamado</button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="itemModal" class="modal hidden">
+            <div class="modal-card item-modal-card">
+                <h2>Gerar item</h2>
+                <p id="itemModalText">Informe o jogador alvo e a quantidade.</p>
+                <label>ID do jogador (source / sessão)</label>
+                <input id="itemTargetId" class="number-input" type="number" min="1" placeholder="Ex: 12 (F8 ou aba Grupos)" />
+                <label>Quantidade</label>
+                <input id="itemAmount" class="number-input" type="number" min="1" max="500" value="1" />
+                <div class="item-code" id="itemModalCode">item</div>
+                <div class="actions">
+                    <button id="cancelItemGive" class="secondary">Cancelar</button>
+                    <button id="confirmItemGive" class="primary">Enviar item</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="inventoryModal" class="modal hidden">
+            <div class="modal-card item-modal-card">
+                <h2>Gerenciar inventário</h2>
+                <p>Informe o ID de sessão (F8) ou CitizenID de quem está online para abrir o inventário.</p>
+                <label>ID do jogador (sessão ou CitizenID)</label>
+                <input id="inventoryTargetId" class="number-input" type="text" placeholder="Ex: 12 ou 1001" />
+                <div class="actions">
+                    <button id="cancelInventoryOpen" class="secondary">Cancelar</button>
+                    <button id="confirmInventoryOpen" class="primary">Abrir inventário</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="reviewModal" class="modal hidden">
+            <div class="modal-card">
+                <h2>Avaliação do Atendimento</h2>
+                <p id="reviewStaffName">Como foi o atendimento do nosso staff?</p>
+                <label>Nota do atendimento: <strong id="staffScoreLabel">10</strong></label>
+                <input id="staffScore" type="range" min="0" max="10" value="10" />
+                <label>Quão feliz você está com a cidade? <strong id="cityScoreLabel">10</strong></label>
+                <input id="cityScore" type="range" min="0" max="10" value="10" />
+                <div class="actions">
+                    <button id="sendReview" class="primary">Enviar avaliação</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <div id="staffDetailModal" class="modal hidden">
+        <div class="modal-card staff-detail-card">
+            <div class="modal-head-row">
+                <div>
+                    <h2 id="staffDetailTitle">Perfil Staff</h2>
+                    <p id="staffDetailSubtitle">Consulta e análise completa.</p>
+                </div>
+                <button id="closeStaffDetail" class="close mini-close">×</button>
+            </div>
+            <div id="staffDetailContent" class="staff-detail-content"></div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+# ============================================
+# Hierarquia de Staff — Domani Core
+# CEO > COO > MASTER > SENIOR > PLENO > JUNIOR
+# Copie para permissions.cfg e configure seus CEOs
+# ============================================
+
+add_ace group.ceo command allow
+add_ace resource.qbx_core command allow
+add_ace resource.ox_lib command.add_ace allow
+add_ace resource.ox_lib command.remove_ace allow
+add_ace resource.ox_lib command.add_principal allow
+add_ace resource.ox_lib command.remove_principal allow
+
+add_ace group.ceo ceo allow
+add_ace group.coo coo allow
+add_ace group.master master allow
+add_ace group.senior senior allow
+add_ace group.pleno pleno allow
+add_ace group.junior junior allow
+
+add_ace group.streamer streamer allow
+add_ace group.whitelisted domani.wl allow
+
+add_ace group.master mochilastaff allow
+add_ace group.coo mochilastaff allow
+add_ace group.ceo mochilastaff allow
+
+add_principal group.ceo group.coo
+add_principal group.coo group.master
+add_principal group.master group.senior
+add_principal group.senior group.pleno
+add_principal group.pleno group.junior
+
+add_ace group.ceo junior allow
+add_ace group.ceo pleno allow
+add_ace group.ceo senior allow
+add_ace group.ceo master allow
+add_ace group.ceo coo allow
+
+add_ace group.ceo admin allow
+add_ace group.ceo qbadmin.join allow
+add_ace group.coo mod allow
+add_ace group.master mod allow
+add_ace group.senior mod allow
+add_ace group.pleno mod allow
+add_ace group.junior support allow
+
+# ============================================
+# CEOs — substitua pelos seus identificadores
+# ============================================
+# add_principal identifier.license2:SEU_HASH group.ceo
+# add_principal identifier.license:SEU_HASH group.ceo
+# add_principal identifier.fivem:SEU_ID group.ceo
+# add_principal identifier.discord:SEU_ID group.ceo

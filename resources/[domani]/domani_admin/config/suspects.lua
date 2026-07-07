@@ -1,0 +1,38 @@
+--- Rótulos legíveis para ações do anticheat / segurança (webhook, painel e notify).
+return {
+    actions = {
+        movement_anomaly = 'Anomalia de movimento',
+        client_flag_godmode = 'Godmode detectado',
+        client_flag_possible_godmode = 'Possível godmode',
+        godmode_damage_ignored = 'Godmode (dano ignorado)',
+        godmode_no_health_loss = 'Godmode (vida não cai)',
+        godmode_entity_state = 'Godmode (entidade protegida)',
+        combat_silent_aim = 'Silent aim / Aimbot',
+        combat_magic_bullet = 'Magic bullet (sem linha de visão)',
+        combat_triggerbot = 'Triggerbot (disparo inumano)',
+        combat_fire_rate = 'Cadência de tiro anormal',
+        combat_impossible_range = 'Alcance impossível',
+        combat_headshot_streak = 'Sequência de headshots',
+        combat_headshot_ratio = 'Taxa de headshot anormal',
+        client_flag_noclip = 'Noclip não autorizado',
+        client_flag_teleport = 'Teleporte suspeito',
+        ['Rate limit: staffpanel:openPanel'] = 'Painel staff aberto rápido demais',
+        suspicious = 'Atividade suspeita',
+        ['Atividade suspeita'] = 'Atividade suspeita',
+    },
+
+    detailLabels = {
+        inVehicle = 'Em veículo',
+        speed = 'Velocidade (m/s)',
+        distance = 'Distância (m)',
+        aimDot = 'Alinhamento da mira',
+        deltaMs = 'Intervalo entre tiros (ms)',
+        hitsPerSecond = 'Tiros/s',
+        ratio = 'Taxa headshot (%)',
+        streak = 'Headshots seguidos',
+        victim = 'Alvo (source)',
+        weaponType = 'Arma (hash)',
+        event = 'Evento',
+        key = 'Chave',
+    },
+}

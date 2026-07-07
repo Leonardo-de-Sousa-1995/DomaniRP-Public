@@ -1,0 +1,30 @@
+# Secrets — nunca commitar
+.env
+**/.env
+*.env
+!*.env.example
+
+# Webhooks Discord (preencher localmente no servidor de producao)
+resources/[domani]/domani_admin/config/webhooks.local.lua
+
+# Config de producao (use os .example)
+config/server.cfg
+config/permissions.cfg
+
+# Node / build
+node_modules/
+dist/
+build/
+
+# FiveM / cache
+cache/
+txData/
+logs/
+*.log
+*.dmp
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

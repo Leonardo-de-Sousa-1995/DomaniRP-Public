@@ -1,0 +1,29 @@
+## Domani Core — exemplo minimo (sem assets, phone, MDT, anticheat)
+## Copie para server.cfg e preencha license + mysql
+
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+sv_maxclients 7
+
+sv_licenseKey "COLE_SUA_LICENSE_CFX_AQUI"
+sv_hostname "Seu Servidor RP"
+sets sv_projectName "Seu Servidor RP"
+sets locale "pt-BR"
+set sv_enforceGameBuild 3258
+set mysql_connection_string "mysql://usuario:senha@localhost/nome_db?charset=utf8mb4"
+
+exec config/permissions.cfg
+
+setr qb_locale "pt-br"
+setr qbx:enableBridge "true"
+set qbx:discordLink "discord.gg/SEU_INVITE"
+
+# Ox / Qbox nucleo (instale separadamente — ver docs/DEPENDENCIES.md)
+ensure ox_lib
+ensure oxmysql
+ensure qbx_core
+ensure ox_target
+ensure ox_inventory
+
+# Domani Core (este repositorio)
+exec config/resources_domani_core.cfg

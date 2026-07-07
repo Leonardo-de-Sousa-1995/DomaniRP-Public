@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domani Pause Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app hidden" aria-hidden="true">
+    <div class="ambient"></div>
+    <div class="grain"></div>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <img id="brandLogo" src="assets/logo.svg" alt="Domani" />
+        <div class="brand__name">DOMANI</div>
+        <div class="brand__sub">ROLEPLAY</div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav__item is-active" data-action="continue"><i>⌂</i><span>Início</span></button>
+        <button class="nav__item" data-action="none"><i>♙</i><span>Personagem</span></button>
+        <button class="nav__item" data-action="inventory"><i>▣</i><span>Inventário</span></button>
+        <button class="nav__item" data-action="none"><i>▱</i><span>Garagem</span></button>
+        <button class="nav__item" data-action="none"><i>▤</i><span>Empregos</span></button>
+        <button class="nav__item" data-action="none"><i>☷</i><span>Organizações</span></button>
+        <button class="nav__item" data-action="settings"><i>⚙</i><span>Configurações</span></button>
+        <button class="nav__item" data-action="none"><i>♧</i><span>Suporte</span></button>
+        <button class="nav__item nav__item--danger" data-action="disconnect"><i>↪</i><span>Sair</span></button>
+      </nav>
+
+      <div class="sidebar__city"></div>
+      <div class="sidebar__footer">
+        <strong>DOMANI</strong>
+        <span>VIVA O AMANHÃ,<br>DOMINE O HOJE.</span>
+      </div>
+    </aside>
+
+    <main class="shell">
+      <header class="topbar">
+        <section class="profile-card panel">
+          <div class="profile-card__avatar">♙</div>
+          <div>
+            <span class="muted">Olá,</span>
+            <h1 id="hdrName">—</h1>
+            <div class="chips"><b>ID <span id="hdrId">—</span></b><b class="accent">CID <span id="hdrCid">—</span></b></div>
+          </div>
+        </section>
+
+        <section class="title-block">
+          <span>Domani Roleplay</span>
+          <strong>PAUSE MENU</strong>
+        </section>
+
+        <section class="server-stats">
+          <article class="mini panel"><span>ONLINE</span><b id="hdrOnline">—</b></article>
+          <article class="mini panel"><span>PING</span><b id="hdrPing">—</b></article>
+          <article class="mini panel mini--accent"><span>HORÁRIO</span><b id="hdrTime">—</b></article>
+          <article class="mini panel"><span>DATA</span><b id="hdrDate">—</b></article>
+        </section>
+      </header>
+
+      <section class="info-strip">
+        <article class="info panel"><span>Passaporte</span><b id="valPassport" title="">—</b></article>
+        <article class="info panel"><span>Dinheiro</span><b class="accent" id="valCash" title="">—</b></article>
+        <article class="info panel"><span>Banco</span><b id="valBank" title="">—</b></article>
+        <article class="info panel"><span>Dinheiro Sujo</span><b id="valDirty" title="">—</b></article>
+        <article class="info panel"><span>Emprego</span><b id="valJob" title="">—</b></article>
+        <article class="info panel"><span>Organização</span><b id="valGang" title="">—</b></article>
+        <article class="info panel"><span>Telefone</span><b id="valPhone" title="">—</b></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="tile tile--map panel action" data-action="map">
+          <div class="tile__bg"></div>
+          <div class="tile__content">
+            <span>Navegação</span>
+            <h2>MAPA</h2>
+            <p>Explore Los Santos e marque destinos.</p>
+            <button>Abrir mapa <strong>→</strong></button>
+          </div>
+        </article>
+
+        <article class="tile tile--discord panel action" data-action="discord">
+          <div class="tile__content">
+            <span>Comunidade</span>
+            <h2>DISCORD</h2>
+            <p>Conecte-se com a comunidade e fique por dentro de tudo.</p>
+            <button>Entrar no Discord <strong>→</strong></button>
+          </div>
+        </article>
+
+        <article class="tile tile--settings panel action" data-action="settings">
+          <div class="tile__content">
+            <span>Sistema</span>
+            <h2>CONFIGURAÇÕES</h2>
+            <p>Ajuste suas preferências e personalize sua experiência.</p>
+            <button>Abrir configurações <strong>→</strong></button>
+          </div>
+        </article>
+
+        <article class="tile tile--rules panel action" data-action="rules">
+          <div class="tile__content">
+            <span>Regras</span>
+            <h2>DA CIDADE</h2>
+            <p>Leia as regras e saiba o que é permitido.</p>
+            <button>Ver regras <strong>→</strong></button>
+          </div>
+        </article>
+
+        <article class="tile tile--shop panel action" data-action="shop">
+          <div class="tile__content">
+            <span>Loja</span>
+            <h2>DOMANI</h2>
+            <p>Adquira itens exclusivos e benefícios únicos.</p>
+            <button>Acessar loja <strong>→</strong></button>
+          </div>
+        </article>
+
+        <article class="tile tile--news panel action" data-action="news">
+          <div class="tile__content">
+            <span>Notícias</span>
+            <h2>E EVENTOS</h2>
+            <p>Fique por dentro de todas as novidades da cidade.</p>
+            <button>Ver novidades <strong>→</strong></button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <aside class="rightbar">
+      <section class="character panel">
+        <h3>Seu personagem</h3>
+        <div class="character__row">
+          <div class="portrait" id="charPhoto"><span>♙</span></div>
+          <div class="signature">
+            <strong id="charName">—</strong>
+            <b>ID <span id="charId">—</span></b>
+          </div>
+        </div>
+        <dl>
+          <dt>Cargo</dt><dd id="charGrade">—</dd>
+          <dt>Organização</dt><dd id="charGang">—</dd>
+          <dt>Tempo Online</dt><dd id="charOnline">—</dd>
+          <dt>Nascimento</dt><dd id="charBirth">—</dd>
+        </dl>
+      </section>
+
+      <section class="finance panel">
+        <h3>Informações financeiras</h3>
+        <p><span>▣ Dinheiro</span><b class="accent" id="finCash">—</b></p>
+        <p><span>▥ Banco</span><b id="finBank">—</b></p>
+        <p><span>◇ Dinheiro sujo</span><b id="finDirty">—</b></p>
+      </section>
+
+      <section class="events panel">
+        <div class="section-title"><h3>Eventos ativos</h3><button data-action="news">Ver todos →</button></div>
+        <div id="activeEvents" class="events__list"></div>
+      </section>
+    </aside>
+
+    <footer class="dock">
+      <button class="dock__btn dock__btn--play" data-action="continue"><i>▶</i><span>Continuar<br><strong>Jogando</strong></span></button>
+      <button class="dock__btn dock__btn--disconnect" data-action="disconnect"><i>↩</i><span>Desconectar<br><strong>da Cidade</strong></span></button>
+      <button class="dock__btn dock__btn--quit" data-action="quit"><i>↪</i><span>Sair do<br><strong>FiveM</strong></span></button>
+      <div id="footerSocial" class="social">SIGA-NOS · Discord · Instagram · TikTok · YouTube</div>
+    </footer>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal__box panel">
+        <h2 id="modalTitle">Confirmar ação</h2>
+        <p id="modalText">Tem certeza?</p>
+        <div>
+          <button id="modalCancel">Cancelar</button>
+          <button id="modalConfirm">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <audio id="ambientAudio" loop></audio>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

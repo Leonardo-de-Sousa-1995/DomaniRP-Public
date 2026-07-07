@@ -1,0 +1,11 @@
+Substitua estes arquivos pelas artes finais da Domani (mesmos nomes):
+
+- logo.png              — Logo D verde (fallback: logo.svg)
+- map-bg.webp           — Mapa satélite Los Santos
+- discord-bg.webp       — Arte Discord / cidade
+- settings-bg.webp      — Arte configurações / engrenagem
+- shop-bg.webp          — Arte loja Domani
+- events-bg.webp        — Arte eventos (opcional)
+- character-frame.webp  — Moldura do personagem
+
+Caminhos configuráveis em config.lua → Config.Assets

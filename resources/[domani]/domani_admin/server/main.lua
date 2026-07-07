@@ -1,0 +1,27 @@
+require 'server.migrate'
+require 'server.settings'
+require 'server.punishments'
+require 'server.permissions'
+require 'server.logs'
+require 'server.security'
+require 'server.suspects'
+require 'server.staffmode'
+require 'server.backpack'
+require 'server.player_info'
+require 'server.wall'
+require 'server.whitelist'
+
+require 'server.adv'
+require 'server.ban'
+require 'server.staff'
+require 'server.groups_menu'
+require 'server.job_lifecycle'
+require 'server.citizenid'
+require 'server.uncuff'
+require 'server.vehicles'
+require 'server.streamer'
+require 'server.blips_names'
+
+require 'server.commands'
+
+print('[domani_admin] Sistema administrativo Domani RP carregado.')

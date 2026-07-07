@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.panel {
+    position: fixed;
+    top: 10%;
+    right: 0.8%;
+    width: 272px;
+    max-height: 78vh;
+    overflow: hidden auto;
+    background: rgba(0, 0, 0, 0.82);
+    border-left: 3px solid #00e6b8;
+    border-radius: 6px;
+    padding: 10px 11px 8px;
+    color: #fff;
+    pointer-events: none;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.panel.login {
+    width: 302px;
+    border-left-color: #b366ff;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.header {
+    font-size: 12px;
+    font-weight: 700;
+    color: #00e6b8;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(0, 230, 184, 0.25);
+}
+
+.panel.login .header {
+    color: #b366ff;
+    border-bottom-color: rgba(179, 102, 255, 0.28);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.section {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #00e6b8;
+    margin-top: 6px;
+    margin-bottom: 2px;
+    opacity: 0.95;
+}
+
+.panel.login .section {
+    color: #b366ff;
+}
+
+.section:first-child {
+    margin-top: 0;
+}
+
+.item {
+    padding: 3px 0 4px;
+    line-height: 1.2;
+}
+
+.item.session {
+    padding: 5px 0 6px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.item.footer {
+    padding-top: 4px;
+}
+
+.item-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.item.session .item-title {
+    color: #b366ff;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.item.footer .item-title {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.item-sub {
+    font-size: 10px;
+    color: #c8c8c8;
+    margin-top: 1px;
+    white-space: pre-line;
+}
+
+.item-line {
+    font-size: 10px;
+    color: #d8d8d8;
+    line-height: 1.35;
+}
+
+.item-line b {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+}
+
+.panel.login .list::-webkit-scrollbar-thumb {
+    background: rgba(179, 102, 255, 0.45);
+}

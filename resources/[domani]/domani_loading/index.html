@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domani Roleplay</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <video id="backgroundVideo" class="background-video" autoplay muted loop playsinline></video>
+
+    <div class="cinematic-bg">
+        <div class="glow glow-a"></div>
+        <div class="glow glow-b"></div>
+        <div class="rain rain-a"></div>
+        <div class="rain rain-b"></div>
+        <div class="grain"></div>
+        <div class="vignette"></div>
+
+        <div class="scene scene-police">
+            <div class="police-building">
+                <span>POLÍCIA</span>
+                <div class="door"></div>
+                <div class="win w1"></div>
+                <div class="win w2"></div>
+            </div>
+            <div class="person person-police"></div>
+            <div class="light-pool"></div>
+        </div>
+
+        <div class="scene scene-alley">
+            <div class="alley-wall"></div>
+            <div class="steam s1"></div>
+            <div class="steam s2"></div>
+            <div class="lamp"></div>
+            <div class="person person-alley-a"></div>
+            <div class="person person-alley-b"></div>
+        </div>
+
+        <div class="scene scene-robbery">
+            <div class="shop">
+                <div class="glass"></div>
+                <div class="alarm"></div>
+            </div>
+            <div class="car">
+                <div class="head h1"></div>
+                <div class="head h2"></div>
+            </div>
+            <div class="person robber-a"></div>
+            <div class="person robber-b"></div>
+        </div>
+    </div>
+
+    <main class="ui">
+        <section class="brand">
+            <div class="brand-line"></div>
+            <span class="kicker">CIDADE EM DESENVOLVIMENTO</span>
+            <h1 id="serverName">DOMANI ROLEPLAY</h1>
+            <p id="tagline">Cada escolha tem o seu preço.</p>
+
+            <div class="chapters">
+                <span id="chapterOne">Tentou vestir a farda.</span>
+                <span id="chapterTwo">Conheceu o peso das ruas.</span>
+                <span id="chapterThree">Escolheu o próprio amanhã.</span>
+            </div>
+
+            <div class="loading">
+                <div class="loading-top">
+                    <span>Carregando sua história</span>
+                    <span id="loadingPercent">0%</span>
+                </div>
+                <div class="track"><div id="loadingFill" class="fill"></div></div>
+            </div>
+        </section>
+
+        <section class="socials">
+            <div><span>Discord</span><strong id="discord">SEU_DISCORD</strong></div>
+            <div><span>Instagram</span><strong id="instagram">@seu_servidor</strong></div>
+            <div><span>TikTok</span><strong id="tiktok">@seu_servidor</strong></div>
+        </section>
+
+        <section class="music-hint">
+            <span>P</span> Play/Pausa
+            <span>+</span> Volume
+            <span>-</span> Volume
+        </section>
+    </main>
+
+    <audio id="music" preload="auto" autoplay loop></audio>
+
+    <script src="config.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

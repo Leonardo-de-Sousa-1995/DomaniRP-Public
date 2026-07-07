@@ -1,0 +1,13 @@
+--[[
+    Copie para webhooks.local.lua (gitignored) e preencha os URLs.
+    O arquivo webhooks.lua no repositorio fica vazio por seguranca.
+]]
+return {
+    webhooks = {
+        default = '',
+        modostaff = '',
+        wall = '',
+        whitelist = '',
+        -- ... demais categorias de config/webhooks.lua
+    },
+}

@@ -1,0 +1,12 @@
+Arquivos opcionais desta pasta:
+
+1) background.mp4
+   - Vídeo de fundo da loadscreen
+   - Ative em config.js: backgroundVideo.enabled = true
+
+2) music.mp3 (pode ficar na raiz do resource domani_loading/)
+   - Música de fundo
+   - Ative em config.js: music.enabled = true
+
+3) logo.png (opcional, raiz do resource)
+   - Reservado para uso futuro; a tela atual não exibe logo separada
